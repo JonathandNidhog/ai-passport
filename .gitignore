@@ -1,6 +1,8 @@
 build/
+build-*/
 sdkconfig
 sdkconfig.old
 managed_components/
 .vscode/
 .idea/
+__pycache__/

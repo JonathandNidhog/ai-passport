@@ -7,6 +7,7 @@
 #include "lvgl.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "esp_err.h"
 #include "esp_log.h"
 #include <stdlib.h>
 #include <string.h>
@@ -22,6 +23,7 @@ static const char *TAG = "demo_audio";
 static lv_obj_t *s_scr, *s_status, *s_mascot;
 static TaskHandle_t s_task;
 static volatile int s_req;           // 1=播音 2=录音回放 0=空闲
+static bool s_audio_initialized;
 
 // LVGL 对象只能在持锁时操作;本函数从音频任务调用,故内部加锁。
 static void set_status(const char *text) {
@@ -117,7 +119,20 @@ void demo_audio_enter(void) {
     s_mascot = ui_pixel_mascot_create(s_scr, 101, 238);
 
     s_req = 0;
-    if (!s_task) xTaskCreate(audio_task, "demo_audio", 4096, NULL, 4, &s_task);
+    if (!s_audio_initialized) {
+        esp_err_t err = bsp_audio_init();
+        if (err != ESP_OK) {
+            ESP_LOGE(TAG, "audio lazy init failed: %s", esp_err_to_name(err));
+            lv_label_set_text_fmt(s_status, "AUDIO INIT FAILED\n\n%s",
+                                  esp_err_to_name(err));
+            lv_screen_load(s_scr);
+            return;
+        }
+        s_audio_initialized = true;
+    }
+    if (!s_task && xTaskCreate(audio_task, "demo_audio", 4096, NULL, 4, &s_task) != pdPASS) {
+        lv_label_set_text(s_status, "AUDIO TASK FAILED\n\nOUT OF MEMORY");
+    }
     lv_screen_load(s_scr);
 }
 

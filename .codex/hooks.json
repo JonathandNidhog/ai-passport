@@ -1,0 +1,32 @@
+{
+  "description": "Publish privacy-preserving Codex lifecycle status for Aetherlink.",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "commandWindows": "py -3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "timeout": 3 }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "commandWindows": "py -3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "timeout": 3 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "commandWindows": "py -3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "timeout": 3 }] }
+    ],
+    "PreToolUse": [
+      { "matcher": ".*", "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "commandWindows": "py -3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "timeout": 3 }] }
+    ],
+    "PostToolUse": [
+      { "matcher": ".*", "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "commandWindows": "py -3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "timeout": 3 }] }
+    ],
+    "PermissionRequest": [
+      { "matcher": ".*", "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "commandWindows": "py -3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "timeout": 3 }] }
+    ],
+    "SubagentStart": [
+      { "matcher": ".*", "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "commandWindows": "py -3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "timeout": 3 }] }
+    ],
+    "SubagentStop": [
+      { "matcher": ".*", "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "commandWindows": "py -3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "timeout": 3 }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "commandWindows": "py -3 \"$(git rev-parse --show-toplevel)/tools/codex_status_hook.py\"", "timeout": 3 }] }
+    ]
+  }
+}

@@ -28,6 +28,11 @@ run_static_checks() {
         tests/test_ui_pixel_math.c main/ui_pixel_math.c \
         -o "${test_dir}/test_ui_pixel_math"
     "${test_dir}/test_ui_pixel_math"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
+        tests/test_usb_wifi_protocol.c main/usb_wifi_protocol.c \
+        -o "${test_dir}/test_usb_wifi_protocol"
+    "${test_dir}/test_usb_wifi_protocol"
+    python3 tests/test_codex_bridge.py
     python3 tests/test_verify_firmware.py
     rm -rf "${test_dir}"
     echo "Host tests: PASS"

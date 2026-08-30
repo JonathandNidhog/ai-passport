@@ -6,6 +6,11 @@
 
 ## Unreleased
 
+- Changed ARK Codex to a direct, pairing-free Bluetooth LE link that
+  automatically reconnects from the Windows bridge without a router or Wi-Fi
+  profile. Added an optional Windows login auto-start installer, simplified its
+  primary screen to five plain user states with Chinese explanations, and moved
+  engineering telemetry to a second page.
 - Made mini-program BLE install compatibility a template-level invariant: fixed
   protected `cardid`/Recovery partitions, retained the five-second UP-key
   Recovery boot hook, and added CI validation for merged-image structure,
