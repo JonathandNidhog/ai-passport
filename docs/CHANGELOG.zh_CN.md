@@ -6,6 +6,9 @@
 
 ## Unreleased
 
+- ARK Codex 改为无需配对的 Bluetooth LE 电脑直连；Windows 桥接程序会自动发现并
+  重连，无需路由器或 Wi-Fi 配置；新增 Windows 登录自启动安装器。主页面简化为
+  五种直观状态并补充中文说明，工程遥测信息移到第二页。
 - 将小程序 BLE 安装兼容提升为二创模板强制契约：固定保护 `cardid`/Recovery 分区，
   保留上键持续 5 秒进入 Recovery 的 bootloader hook，并在 CI 强制校验合并镜像结构、
   分区表 MD5/范围、3 MB 应用上限和保护分区数据不入包。
